@@ -656,6 +656,23 @@ describe('Page paths', () => {
     expect(json.map((item) => item.loc)).toEqual(['https://example.com/same']);
   });
 
+  test('Relative loc from transform starting with "http" gets the domain', async () => {
+    const json = await prepareData('https://example.com', {
+      outDir: DIR,
+      transform: () => ({ loc: 'http-status' })
+    });
+
+    expect(json.map((item) => item.loc)).toEqual(['https://example.com/http-status']);
+  });
+
+  test('Domain without protocol is not prepended twice', async () => {
+    const json = await prepareData('example.com', { outDir: DIR });
+
+    expect(json.map((item) => item.loc)).toEqual(
+      expected.map((url) => url.replace('https://', ''))
+    );
+  });
+
   test('Additional pages with a leading slash', async () => {
     const json = await prepareData('https://example.com', {
       outDir: DIR,

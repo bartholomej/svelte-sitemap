@@ -106,7 +106,7 @@ export async function prepareData(domain: string, options?: Options): Promise<Pa
       if (item.lastmod === undefined && item.lastMod !== undefined) item.lastmod = item.lastMod;
       if (item.lastMod === undefined && item.lastmod !== undefined) item.lastMod = item.lastmod;
 
-      if (item.loc && !item.loc.startsWith('http')) {
+      if (item.loc && item.loc !== url && !/^https?:\/\//.test(item.loc)) {
         const base = domain.endsWith('/') ? domain.slice(0, -1) : domain;
         if (item.loc.startsWith('/')) {
           if (item.loc === '/' && !options?.trailingSlashes) {
